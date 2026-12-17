@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.2.0",
+  "id": "materials-science.fundamentals.thermal-properties",
+  "title": "Thermal Properties",
+  "domain": "materials-science",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "materials-science.fundamentals.material-classification",
+    "physics.mechanics.energy-conservation"
+  ],
+  "learning_objectives": [
+    "Distinguish temperature, internal thermal energy, extensive heat capacity C, intensive specific heat capacity c_p, and volumetric heat capacity rho*c_p.",
+    "Differentiate thermal conductivity k (steady-state heat transport), heat capacity (thermal energy storage), and thermal diffusivity alpha = k/(rho*c_p) (transient thermal equilibration).",
+    "Derive idealized heat-capacity energy balances, small-strain linear and volumetric thermal expansion approximations (alpha_V ~= 3*alpha_L), and 1D steady-state Fourier conduction.",
+    "Contrast heat conduction with convection and radiation, and explain how electronic carriers, lattice phonons, bonding anharmonicity, and microstructure govern thermal transport.",
+    "Explain temperature dependence of thermal properties, conceptual first-order phase transitions and latent heat, measurement uncertainty, and limits of constant-property assumptions."
+  ],
+  "assumptions": [
+    "Sensible heat Q = m*c_p*delta_T assumes spatially uniform temperature, constant pressure, constant c_p over delta_T, and no phase transformations.",
+    "Linear thermal expansion delta_L = alpha_L*L_0*delta_T and alpha_V ~= 3*alpha_L assume homogeneous isotropic solids, constant alpha_L, and small fractional expansion (|alpha_L*delta_T| << 1).",
+    "1D steady-state conduction Q_dot = k*A*delta_T/L assumes isotropic constant k, uniform isothermal planar faces, adiabatic lateral boundaries, and zero internal heat generation.",
+    "Adiabatic two-body thermal equilibrium assumes an isolated system with negligible heat loss to the environment and no phase change."
+  ],
+  "equations": [
+    {
+      "latex": "C = m c_p, \\quad Q = m c_p \\Delta T",
+      "symbols": [
+        {
+          "symbol": "C",
+          "meaning": "Extensive constant-pressure heat capacity of a body",
+          "unit": "J K^-1"
+        },
+        {
+          "symbol": "m",
+          "meaning": "Mass of the body",
+          "unit": "kg"
+        },
+        {
+          "symbol": "c_p",
+          "meaning": "Specific heat capacity at constant pressure",
+          "unit": "J kg^-1 K^-1"
+        },
+        {
+          "symbol": "Q",
+          "meaning": "Sensible thermal energy transferred without phase change",
+          "unit": "J"
+        },
+        {
+          "symbol": "\\Delta T",
+          "meaning": "Temperature change (T_final - T_initial)",
+          "unit": "K"
+        }
+      ]
+    },
+    {
+      "latex": "\\dot{Q} = k A \\frac{\\Delta T}{L}, \\quad R_{\\mathrm{th}} = \\frac{L}{k A}",
+      "symbols": [
+        {
+          "symbol": "\\dot{Q}",
+          "meaning": "Steady-state 1D conductive heat transfer rate",
+          "unit": "W"
+        },
+        {
+          "symbol": "k",
+          "meaning": "Intrinsic thermal conductivity",
+          "unit": "W m^-1 K^-1"
+        },
+        {
+          "symbol": "A",
+          "meaning": "Cross-sectional area perpendicular to heat flow",
+          "unit": "m^2"
+        },
+        {
+          "symbol": "\\Delta T",
+          "meaning": "Temperature difference across slab thickness (T_hot - T_cold)",
+          "unit": "K"
+        },
+        {
+          "symbol": "L",
+          "meaning": "Slab thickness along heat-flow direction",
+          "unit": "m"
+        },
+        {
+          "symbol": "R_{\\mathrm{th}}",
+          "meaning": "Geometry-dependent 1D conductive thermal resistance",
+          "unit": "K W^-1"
+        }
+      ]
+    },
+    {
+      "latex": "\\alpha = \\frac{k}{\\rho c_p}",
+      "symbols": [
+        {
+          "symbol": "\\alpha",
+          "meaning": "Thermal diffusivity",
+          "unit": "m^2 s^-1"
+        },
+        {
+          "symbol": "k",
+          "meaning": "Thermal conductivity",
+          "unit": "W m^-1 K^-1"
+        },
+        {
+          "symbol": "\\rho",
+          "meaning": "Bulk mass density",
+          "unit": "kg m^-3"
+        },
+        {
+          "symbol": "c_p",
+          "meaning": "Specific heat capacity at constant pressure",
+          "unit": "J kg^-1 K^-1"
+        }
+      ]
+    },
+    {
+      "latex": "\\frac{\\Delta L}{L_0} = \\alpha_L \\Delta T, \\quad \\frac{\\Delta V}{V_0} = (1 + \\alpha_L \\Delta T)^3 - 1 \\approx 3 \\alpha_L \\Delta T",
+      "symbols": [
+        {
+          "symbol": "\\Delta L",
+          "meaning": "Linear dimensional change",
+          "unit": "m"
+        },
+        {
+          "symbol": "L_0",
+          "meaning": "Initial reference length",
+          "unit": "m"
+        },
+        {
+          "symbol": "\\alpha_L",
+          "meaning": "Linear coefficient of thermal expansion",
+          "unit": "K^-1"
+        },
+        {
+          "symbol": "\\Delta V",
+          "meaning": "Volume change of an isotropic solid",
+          "unit": "m^3"
+        },
+        {
+          "symbol": "V_0",
+          "meaning": "Initial reference volume",
+          "unit": "m^3"
+        }
+      ]
+    },
+    {
+      "latex": "Q_L = m L_f, \\quad T_{\\mathrm{eq}} = \\frac{m_1 c_1 T_1 + m_2 c_2 T_2}{m_1 c_1 + m_2 c_2}",
+      "symbols": [
+        {
+          "symbol": "Q_L",
+          "meaning": "Latent thermal energy absorbed or released during an isothermal phase transition",
+          "unit": "J"
+        },
+        {
+          "symbol": "L_f",
+          "meaning": "Specific latent heat of transformation",
+          "unit": "J kg^-1"
+        },
+        {
+          "symbol": "T_{\\mathrm{eq}}",
+          "meaning": "Adiabatic equilibrium temperature of two isolated constant-c_p solids",
+          "unit": "K"
+        },
+        {
+          "symbol": "T_1, T_2",
+          "meaning": "Initial absolute temperatures of bodies 1 and 2",
+          "unit": "K"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "callister2018",
+    "kittel2005",
+    "ashcroft1976",
+    "ho1972",
+    "parker1961",
+    "hahn1970",
+    "chase1998",
+    "munro1997",
+    "fpl2021",
+    "bipm2026",
+    "jcgm2008"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Independent human scientific review and formal rights clearance remain deferred.",
+      "Constant-property and uniform-boundary equations break down across wide temperature spans, cryogenic regimes, radiative losses, and thermal contact resistances.",
+      "Strictly educational; excludes high-temperature experiments, heating apparatus construction, and building/industrial insulation specifications."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

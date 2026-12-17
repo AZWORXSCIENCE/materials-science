@@ -1,0 +1,139 @@
+{
+  "concept_id": "materials-science.fundamentals.thermal-properties",
+  "version": "0.1.0",
+  "execution_status": "PASS_IN_VERIFICATION_SANDBOX_FINAL_EXPORT_NOT_RUN",
+  "tolerance_policy": {
+    "floating_point_closed_form": "rel_tol=1e-12 with SI-scale-appropriate abs_tol (1e-17 for 1e-5 m^2/s diffusivity, 1e-15 for mm-scale expansion, 1e-12 for macroscopic SI outputs)",
+    "rationale": "Cancellation-free volumetric expansion formula agrees with 50-digit mpmath oracle to <1e-14 relative error."
+  },
+  "cases": [
+    {
+      "id": "THERM_N01",
+      "category": "unit_conversion",
+      "function": "celsius_to_kelvin",
+      "input": {"temp_c": 20.0},
+      "expected": 293.15,
+      "analytical_reference": "Exact BIPM SI definition: T/K = t/degC + 273.15 -> 20.0 + 273.15 = 293.15 K.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERM_N02",
+      "category": "normal",
+      "function": "total_heat_capacity_j_k",
+      "input": {"mass_kg": 2.5, "specific_heat_j_kg_k": 800.0},
+      "expected": 2000.0,
+      "analytical_reference": "C = m * c_p = 2.5 * 800.0 = 2000.0 J/K.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERM_N03",
+      "category": "normal",
+      "function": "sensible_heat_energy_j",
+      "input": {"mass_kg": 2.0, "specific_heat_j_kg_k": 450.0, "delta_t_k": 20.0},
+      "expected": 18000.0,
+      "analytical_reference": "Q = 2.0 * 450.0 * 20.0 = 18000.0 J.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERM_N04",
+      "category": "normal",
+      "function": "thermal_diffusivity_m2_s",
+      "input": {"thermal_conductivity_w_m_k": 33.0, "density_kg_m3": 3984.0, "specific_heat_j_kg_k": 755.0},
+      "expected": 1.0971036463739062e-05,
+      "analytical_reference": "alpha = 33 / (3984 * 755) = 33 / 3007920 = 1.0971036463739062e-5 m^2/s (NIST SRD 30 alumina consistency check).",
+      "abs_tol": 1e-17,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERM_N05",
+      "category": "normal",
+      "function": "linear_thermal_expansion_m",
+      "input": {"initial_length_m": 1.0, "alpha_l_per_k": 1.65e-5, "delta_t_k": 100.0},
+      "expected": 0.00165,
+      "analytical_reference": "delta_L = 1.0 * 1.65e-5 * 100 = 0.00165 m.",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERM_N06",
+      "category": "model_assumption",
+      "function": "volumetric_expansion_exact_vs_linear",
+      "input": {"alpha_l_per_k": 1.65e-5, "delta_t_k": 100.0},
+      "expected": {
+        "linear_approx_delta_v_over_v0": 0.00495,
+        "exact_isotropic_delta_v_over_v0": 0.004958171992125,
+        "absolute_truncation_error": 8.171992125e-06,
+        "relative_truncation_error": 0.0016481864965514445
+      },
+      "analytical_reference": "Exact polynomial eps*(3+eps*(3+eps)) for eps=0.00165 verified independently via 50-digit mpmath.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERM_N07",
+      "category": "normal",
+      "function": "fourier_1d_steady_heat_rate_w",
+      "input": {"thermal_conductivity_w_m_k": 2.0, "area_m2": 0.5, "delta_t_k": 40.0, "thickness_m": 0.02},
+      "expected": 2000.0,
+      "analytical_reference": "Q_dot = 2.0 * 0.5 * 40.0 / 0.02 = 2000.0 W.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERM_N08",
+      "category": "geometric_consistency",
+      "function": "thermal_resistance_conduction_k_w",
+      "input": {"thickness_m": 0.02, "thermal_conductivity_w_m_k": 2.0, "area_m2": 0.5},
+      "expected": 0.02,
+      "analytical_reference": "R_th = 0.02 / (2.0 * 0.5) = 0.02 K/W; verifies delta_T / R_th = 40 / 0.02 = 2000 W.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERM_N09",
+      "category": "invariant",
+      "function": "ideal_thermal_equilibrium_temperature_k",
+      "input": {
+        "m1_kg": 2.0,
+        "c1_j_kg_k": 500.0,
+        "t1_k": 300.0,
+        "m2_kg": 1.0,
+        "c2_j_kg_k": 1000.0,
+        "t2_k": 360.0
+      },
+      "expected": 330.0,
+      "analytical_reference": "Equal extensive heat capacities (1000 J/K each) equilibrate at exact mean (300 + 360)/2 = 330.0 K.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERM_N10",
+      "category": "normal",
+      "function": "latent_phase_change_energy_j",
+      "input": {"mass_kg": 0.5, "specific_latent_heat_j_kg": 3.34e5},
+      "expected": 167000.0,
+      "analytical_reference": "Q_L = 0.5 * 3.34e5 = 167000.0 J.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "THERM_I01",
+      "category": "invalid_input",
+      "function": "celsius_to_kelvin",
+      "input": {"temp_c": -300.0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "-300 C equals -26.85 K, violating absolute zero (0 K)."
+    },
+    {
+      "id": "THERM_I02",
+      "category": "invalid_input",
+      "function": "linear_thermal_expansion_m",
+      "input": {"initial_length_m": 1.0, "alpha_l_per_k": 1.0e-3, "delta_t_k": 100.0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Thermal strain 0.10 exceeds small-expansion linear bound 0.05."
+    }
+  ]
+}

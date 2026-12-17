@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.2.0",
+  "id": "materials-science.fundamentals.electrical-properties",
+  "title": "Electrical Properties",
+  "domain": "materials-science",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "materials-science.fundamentals.material-classification",
+    "chemistry.fundamentals.atomic-structure"
+  ],
+  "learning_objectives": [
+    "Distinguish intrinsic electrical conductivity (sigma) and resistivity (rho = 1/sigma) from geometry-dependent resistance (R = rho*L/A).",
+    "Explain electric charge carriers (electrons, holes, ions) and derive microscopic Ohmic drift conductivity sigma = n|q|mu and ambipolar semiconductor conductivity.",
+    "Use introductory electronic band theory (valence band, conduction band, band gap E_g) developed locally to distinguish conductors, semiconductors, and insulators.",
+    "Contrast temperature dependence of metallic resistivity (phonon scattering increases rho) against intrinsic semiconductors (thermal excitation increases carrier density).",
+    "Describe anisotropic conductivity, dielectric polarization (P = epsilon_0*(epsilon_r - 1)*E), conceptual superconductivity (zero DC resistance and Meissner effect below T_c), and limits of linear Ohmic models."
+  ],
+  "assumptions": [
+    "Microscopic Ohm's law J = sigma*E assumes a homogeneous, isotropic, isothermal medium under moderate steady electric fields without heating or breakdown.",
+    "Bar resistance R = rho*L/A assumes uniform cross-section, uniform current density, and negligible contact resistance.",
+    "Linearized metallic resistivity rho(T) = rho_ref*[1 + alpha_T*(T - T_ref)] applies only over restricted temperature windows well above cryogenic residual-resistivity plateaus.",
+    "Intrinsic Boltzmann excitation factor exp(-E_g / (2*k_B*T)) assumes non-degenerate statistics with Fermi level near mid-gap and neglects temperature dependence of E_g and mobility.",
+    "Linear dielectric polarization P = epsilon_0*(epsilon_r - 1)*E assumes weak static fields, isotropy, and absence of ferroelectricity or dielectric breakdown."
+  ],
+  "equations": [
+    {
+      "latex": "\\sigma = \\frac{1}{\\rho}, \\quad R = \\rho \\frac{L}{A}, \\quad J = \\sigma E",
+      "symbols": [
+        {
+          "symbol": "\\sigma",
+          "meaning": "Intrinsic electrical conductivity",
+          "unit": "S m^-1"
+        },
+        {
+          "symbol": "\\rho",
+          "meaning": "Intrinsic electrical resistivity",
+          "unit": "Ohm m"
+        },
+        {
+          "symbol": "R",
+          "meaning": "Geometry-dependent electrical resistance of a uniform bar",
+          "unit": "Ohm"
+        },
+        {
+          "symbol": "L",
+          "meaning": "Conductor length along current path",
+          "unit": "m"
+        },
+        {
+          "symbol": "A",
+          "meaning": "Uniform cross-sectional area perpendicular to current",
+          "unit": "m^2"
+        },
+        {
+          "symbol": "J",
+          "meaning": "Electric current density magnitude",
+          "unit": "A m^-2"
+        },
+        {
+          "symbol": "E",
+          "meaning": "Electric field magnitude",
+          "unit": "V m^-1"
+        }
+      ]
+    },
+    {
+      "latex": "\\sigma = n |q| \\mu, \\quad \\sigma_{\\mathrm{semi}} = e (n \\mu_e + p \\mu_h)",
+      "symbols": [
+        {
+          "symbol": "n",
+          "meaning": "Free electron (or mobile carrier) number density",
+          "unit": "m^-3"
+        },
+        {
+          "symbol": "p",
+          "meaning": "Hole number density in a semiconductor",
+          "unit": "m^-3"
+        },
+        {
+          "symbol": "q",
+          "meaning": "Charge per carrier (elementary charge e = 1.602176634e-19 C, exact)",
+          "unit": "C"
+        },
+        {
+          "symbol": "\\mu, \\mu_e, \\mu_h",
+          "meaning": "Drift mobility of carriers (electrons or holes)",
+          "unit": "m^2 V^-1 s^-1"
+        }
+      ]
+    },
+    {
+      "latex": "\\rho(T) = \\rho_{\\mathrm{ref}} \\left[1 + \\alpha_T (T - T_{\\mathrm{ref}})\\right]",
+      "symbols": [
+        {
+          "symbol": "\\rho(T)",
+          "meaning": "Metallic electrical resistivity at temperature T",
+          "unit": "Ohm m"
+        },
+        {
+          "symbol": "\\rho_{\\mathrm{ref}}",
+          "meaning": "Reference resistivity at T_ref",
+          "unit": "Ohm m"
+        },
+        {
+          "symbol": "\\alpha_T",
+          "meaning": "Linear temperature coefficient of resistivity",
+          "unit": "K^-1"
+        },
+        {
+          "symbol": "T, T_{\\mathrm{ref}}",
+          "meaning": "Absolute temperature and reference temperature",
+          "unit": "K"
+        }
+      ]
+    },
+    {
+      "latex": "f_B = \\exp\\!\\left(-\\frac{E_g}{2 k_B T}\\right)",
+      "symbols": [
+        {
+          "symbol": "f_B",
+          "meaning": "Dimensionless Boltzmann thermal-excitation factor for intrinsic carriers",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "E_g",
+          "meaning": "Electronic band gap energy (1 eV = 1.602176634e-19 J)",
+          "unit": "J"
+        },
+        {
+          "symbol": "k_B",
+          "meaning": "Boltzmann constant (1.380649e-23 J K^-1, exact)",
+          "unit": "J K^-1"
+        },
+        {
+          "symbol": "T",
+          "meaning": "Absolute temperature",
+          "unit": "K"
+        }
+      ]
+    },
+    {
+      "latex": "P = \\varepsilon_0 (\\varepsilon_r - 1) E",
+      "symbols": [
+        {
+          "symbol": "P",
+          "meaning": "Dielectric polarization magnitude (dipole moment per unit volume)",
+          "unit": "C m^-2"
+        },
+        {
+          "symbol": "\\varepsilon_0",
+          "meaning": "Vacuum electric permittivity (8.8541878188e-12 F m^-1)",
+          "unit": "F m^-1"
+        },
+        {
+          "symbol": "\\varepsilon_r",
+          "meaning": "Static relative permittivity (dielectric constant, >= 1)",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "E",
+          "meaning": "Applied macroscopic electric field",
+          "unit": "V m^-1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "callister2018",
+    "kittel2005",
+    "ashcroft1976",
+    "matula1979",
+    "desai1984",
+    "sze2007",
+    "iec60028",
+    "bipm2026",
+    "mohr2025",
+    "jcgm2008",
+    "grossman2018"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Independent human scientific review and formal rights clearance remain deferred.",
+      "Elementary band and linear Ohmic models neglect quantum tunneling, hot-carrier saturation, contact barriers, dielectric loss/breakdown, and strong correlation effects.",
+      "Strictly educational; excludes electrical wiring, live experimentation, circuit component sizing, and semiconductor fabrication or doping procedures."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

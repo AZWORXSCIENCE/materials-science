@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.2.0",
+  "id": "materials-science.fundamentals.material-selection",
+  "title": "Material Selection",
+  "domain": "materials-science",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "materials-science.fundamentals.elasticity",
+    "materials-science.fundamentals.thermal-properties",
+    "materials-science.fundamentals.electrical-properties"
+  ],
+  "learning_objectives": [
+    "Translate benign functional goals into conceptual screening constraints, objective directions, and dimensionally consistent candidate property tables.",
+    "Apply dimensionless criterion normalization (min-max and ratio-to-ideal) so quantities with distinct SI units can be compared transparently.",
+    "Identify Pareto-efficient (non-dominated) candidates and explain why conflicting objectives produce trade-off surfaces rather than a single universally superior material.",
+    "Compute weighted multi-criteria scores and perform sensitivity analyses showing how subjective weighting choices alter rankings.",
+    "Integrate data quality, material variability, measurement uncertainty, conceptual durability, recyclability, and ISO 14040 life-cycle thinking, while distinguishing classroom comparison from professional engineering selection."
+  ],
+  "assumptions": [
+    "Weighted additive scoring assumes criteria are mutually preferentially independent and linearly compensable after dimensionless normalization.",
+    "Min-max normalization scores depend on the current candidate pool bounds; adding or removing a candidate can induce rank reversal.",
+    "Criterion weights represent subjective stakeholder preferences rather than physical constants and must be non-negative and sum to unity.",
+    "Synthetic candidate tables are explicitly hypothetical non-load-bearing classroom benchmarks, not certified supplier databases."
+  ],
+  "equations": [
+    {
+      "latex": "n_{ij}^{\\mathrm{max}} = \\frac{x_{ij} - x_{j,\\min}}{x_{j,\\max} - x_{j,\\min}}, \\quad n_{ij}^{\\mathrm{min}} = \\frac{x_{j,\\max} - x_{ij}}{x_{j,\\max} - x_{j,\\min}}",
+      "symbols": [
+        {
+          "symbol": "n_{ij}^{\\mathrm{max}}, n_{ij}^{\\mathrm{min}}",
+          "meaning": "Dimensionless min-max normalized score of candidate i on criterion j in [0, 1]",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "x_{ij}",
+          "meaning": "Raw quantitative value of candidate i for criterion j",
+          "unit": "criterion-specific SI unit"
+        },
+        {
+          "symbol": "x_{j,\\min}, x_{j,\\max}",
+          "meaning": "Minimum and maximum raw values for criterion j across the screened candidate set",
+          "unit": "criterion-specific SI unit"
+        }
+      ]
+    },
+    {
+      "latex": "r_{ij}^{\\mathrm{max}} = \\frac{x_{ij}}{x_{j,\\max}}, \\quad r_{ij}^{\\mathrm{min}} = \\frac{x_{j,\\min}}{x_{ij}}",
+      "symbols": [
+        {
+          "symbol": "r_{ij}^{\\mathrm{max}}, r_{ij}^{\\mathrm{min}}",
+          "meaning": "Dimensionless ratio-to-ideal normalized score in (0, 1] for strictly positive x_ij",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "x_{ij}",
+          "meaning": "Strictly positive raw property value of candidate i on criterion j",
+          "unit": "criterion-specific SI unit"
+        }
+      ]
+    },
+    {
+      "latex": "S_i = \\sum_{j=1}^{m} w_j n_{ij}, \\quad \\sum_{j=1}^{m} w_j = 1, \\quad w_j \\ge 0",
+      "symbols": [
+        {
+          "symbol": "S_i",
+          "meaning": "Dimensionless weighted composite comparison score for candidate i",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "w_j",
+          "meaning": "Subjective normalized decision weight assigned to criterion j",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "n_{ij}",
+          "meaning": "Dimensionless normalized score of candidate i on criterion j",
+          "unit": "1 (dimensionless)"
+        }
+      ]
+    },
+    {
+      "latex": "M = \\frac{P_1^a}{P_2^b}",
+      "symbols": [
+        {
+          "symbol": "M",
+          "meaning": "Conceptual Ashby-style power-law performance index ratio",
+          "unit": "property-dependent derived SI unit"
+        },
+        {
+          "symbol": "P_1, P_2",
+          "meaning": "Strictly positive quantitative material properties entering the objective",
+          "unit": "property-specific SI unit"
+        },
+        {
+          "symbol": "a, b",
+          "meaning": "Dimensionless exponents derived from the governing physical model",
+          "unit": "1 (dimensionless)"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "ashby2017",
+    "ashby2000",
+    "callister2018",
+    "iso14040",
+    "jcgm2008",
+    "bipm2026",
+    "munro1997",
+    "fpl2021"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Independent human scientific review and formal rights clearance remain deferred.",
+      "Educational weighted-sum rankings are sensitive to normalization choice, candidate-set boundaries, and subjective weight assumptions.",
+      "Preliminary educational comparison only; excludes safety-critical design, procurement specifications, regulatory certification, and hazardous-environment selection."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "concept_id": "materials-science.fundamentals.crystal-structures",
+  "version": "0.1.0",
+  "execution_status": "PASS_IN_VERIFICATION_SANDBOX_FINAL_EXPORT_NOT_RUN",
+  "tolerance_policy": {
+    "exact_integer_and_string": "Exact equality (abs_tol=0.0, rel_tol=0.0)",
+    "floating_point_closed_form": "rel_tol=1e-12 with SI-scale-matched abs_tol (1e-12 for dimensionless ratios, 1e-22 for 1e-10 m lengths, 1e-41 for 1e-29 m^3 cell volumes)",
+    "rationale": "IEEE-754 binary64 arithmetic achieves ~15-17 significant digits; rel_tol=1e-12 verifies analytical agreement against 50-digit mpmath oracles while preventing false failures from binary64 rounding."
+  },
+  "cases": [
+    {
+      "id": "CRYSTAL_N01",
+      "category": "normal",
+      "function": "atoms_per_conventional_cell",
+      "input": {"structure": "FCC"},
+      "expected": 4,
+      "analytical_reference": "8 corners*(1/8) + 6 faces*(1/2) = 1 + 3 = 4 atoms per conventional FCC unit cell.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "CRYSTAL_N02",
+      "category": "normal",
+      "function": "atoms_per_primitive_cell",
+      "input": {"structure": "HCP"},
+      "expected": 2,
+      "analytical_reference": "HCP is a primitive hexagonal Bravais lattice with a 2-atom basis at (0,0,0) and (2/3,1/3,1/2), giving 2 atoms per primitive cell.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "CRYSTAL_N03",
+      "category": "normal",
+      "function": "coordination_number",
+      "input": {"structure": "BCC"},
+      "expected": 8,
+      "analytical_reference": "Body-centered atom touches 8 equidistant corner atoms at distance sqrt(3)*a/2.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "CRYSTAL_N04",
+      "category": "invariant",
+      "function": "atomic_packing_factor",
+      "input": {"structure": "SC"},
+      "expected": 0.5235987755982989,
+      "analytical_reference": "Closed-form hard-sphere SC APF = pi / 6 evaluated to 50 digits independently.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "CRYSTAL_N05",
+      "category": "invariant",
+      "function": "atomic_packing_factor",
+      "input": {"structure": "BCC"},
+      "expected": 0.6801747615878317,
+      "analytical_reference": "Closed-form hard-sphere BCC APF = pi * sqrt(3) / 8 evaluated to 50 digits independently.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "CRYSTAL_N06",
+      "category": "invariant",
+      "function": "atomic_packing_factor",
+      "input": {"structure": "FCC"},
+      "expected": 0.740480489693061,
+      "analytical_reference": "Closed-form hard-sphere close-packed FCC APF = pi / (3 * sqrt(2)) evaluated to 50 digits independently.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "CRYSTAL_N07",
+      "category": "unit_conversion",
+      "function": "nm_to_m",
+      "input": {"length_nm": 0.5431144},
+      "expected": 5.431144e-10,
+      "analytical_reference": "Exact SI prefix nano = 1e-9: 0.5431144 nm = 5.431144e-10 m.",
+      "abs_tol": 1e-22,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "CRYSTAL_N08",
+      "category": "geometric_consistency",
+      "function": "unit_cell_volume_m3",
+      "input": {
+        "a_m": 2.0e-10,
+        "b_m": 2.0e-10,
+        "c_m": 3.0e-10,
+        "alpha_deg": 90.0,
+        "beta_deg": 90.0,
+        "gamma_deg": 120.0
+      },
+      "expected": 1.0392304845413264e-29,
+      "analytical_reference": "Primitive hexagonal cell volume V = a*b*c*sin(120 deg) = 6*sqrt(3)*1e-30 m^3.",
+      "abs_tol": 1e-41,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "CRYSTAL_N09",
+      "category": "geometric_consistency",
+      "function": "cubic_interplanar_spacing_m",
+      "input": {"a_m": 5.431144e-10, "h": 1, "k": 1, "l": 1},
+      "expected": 3.135672450407621e-10,
+      "analytical_reference": "Cubic spacing d_(111) = a / sqrt(3) for NIST SRM 640f Si a = 5.431144e-10 m.",
+      "abs_tol": 1e-22,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "CRYSTAL_N10",
+      "category": "normal",
+      "function": "bragg_diffraction_angle_deg",
+      "input": {
+        "wavelength_m": 1.5405929e-10,
+        "d_spacing_m": 3.135672450407621e-10,
+        "order_n": 1
+      },
+      "expected": 14.220598910421735,
+      "analytical_reference": "theta = arcsin(lambda/(2*d)) = 14.22059891 deg (2*theta = 28.441 deg, matching NIST SRM 640f).",
+      "abs_tol": 1e-9,
+      "rel_tol": 1e-11
+    },
+    {
+      "id": "CRYSTAL_I01",
+      "category": "invalid_input",
+      "function": "cubic_interplanar_spacing_m",
+      "input": {"a_m": 4.0e-10, "h": 0, "k": 0, "l": 0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "All-zero Miller indices (0,0,0) define no plane and cause division by zero."
+    },
+    {
+      "id": "CRYSTAL_I02",
+      "category": "invalid_input",
+      "function": "bragg_diffraction_angle_deg",
+      "input": {"wavelength_m": 5.0e-10, "d_spacing_m": 2.0e-10, "order_n": 1},
+      "expected_exception": "ValueError",
+      "analytical_reference": "n*lambda/(2*d) = 1.25 > 1 admits no real diffraction angle."
+    }
+  ]
+}

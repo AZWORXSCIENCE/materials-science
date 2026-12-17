@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.2.0",
+  "id": "materials-science.fundamentals.material-classification",
+  "title": "Material Classification",
+  "domain": "materials-science",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "materials-science.fundamentals.crystal-structures",
+    "chemistry.fundamentals.chemical-bonding"
+  ],
+  "learning_objectives": [
+    "Classify ordinary solid materials across metals and alloys, ceramics, glasses, polymers, composites, semiconductors, and natural materials.",
+    "Relate metallic, ionic, covalent, and secondary intermolecular bonding to broad mechanical, thermal, and electrical property trends.",
+    "Distinguish chemical composition, atomic bonding, crystal/amorphous state, microstructure, and macroscopic material behavior.",
+    "Demonstrate why material classes overlap and exhibit wide property variability rather than serving as universal performance guarantees.",
+    "Apply idealized bulk density, specific stiffness, void-free rule-of-mixtures, and porosity equations to benign synthetic comparison cases."
+  ],
+  "assumptions": [
+    "Taxonomy rules represent conceptual scientific categories with fuzzy and overlapping boundaries rather than rigid mutual exclusions.",
+    "Rule-of-mixtures composite density assumes perfect phase mixing, zero interfacial voids, and additive constituent volumes.",
+    "Porosity density scaling assumes closed or open voids contribute negligible mass compared to the solid skeleton.",
+    "Synthetic attribute profiles used in computational examples are pedagogical abstractions, not measured vendor specifications."
+  ],
+  "equations": [
+    {
+      "latex": "\\rho = \\frac{m}{V}",
+      "symbols": [
+        {
+          "symbol": "\\rho",
+          "meaning": "Macroscopic bulk mass density",
+          "unit": "kg m^-3"
+        },
+        {
+          "symbol": "m",
+          "meaning": "Mass of the material sample",
+          "unit": "kg"
+        },
+        {
+          "symbol": "V",
+          "meaning": "Macroscopic geometric volume of the sample",
+          "unit": "m^3"
+        }
+      ]
+    },
+    {
+      "latex": "\\rho_c = \\sum_{i=1}^{N} f_i \\rho_i, \\quad \\sum_{i=1}^{N} f_i = 1",
+      "symbols": [
+        {
+          "symbol": "\\rho_c",
+          "meaning": "Idealized void-free composite bulk density",
+          "unit": "kg m^-3"
+        },
+        {
+          "symbol": "f_i",
+          "meaning": "Volume fraction of constituent phase i",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "\\rho_i",
+          "meaning": "Density of constituent phase i",
+          "unit": "kg m^-3"
+        }
+      ]
+    },
+    {
+      "latex": "\\rho_{\\mathrm{bulk}} = \\rho_{\\mathrm{th}}(1 - \\phi)",
+      "symbols": [
+        {
+          "symbol": "\\rho_{\\mathrm{bulk}}",
+          "meaning": "Macroscopic bulk density of a porous solid",
+          "unit": "kg m^-3"
+        },
+        {
+          "symbol": "\\rho_{\\mathrm{th}}",
+          "meaning": "Theoretical pore-free solid density",
+          "unit": "kg m^-3"
+        },
+        {
+          "symbol": "\\phi",
+          "meaning": "Porosity (void volume fraction, 0 <= phi < 1)",
+          "unit": "1 (dimensionless)"
+        }
+      ]
+    },
+    {
+      "latex": "E_{\\mathrm{spec}} = \\frac{E}{\\rho}",
+      "symbols": [
+        {
+          "symbol": "E_{\\mathrm{spec}}",
+          "meaning": "Specific stiffness (modulus-to-density ratio)",
+          "unit": "m^2 s^-2"
+        },
+        {
+          "symbol": "E",
+          "meaning": "Young's modulus (tensile elastic modulus)",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "\\rho",
+          "meaning": "Bulk mass density",
+          "unit": "kg m^-3"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "callister2018",
+    "ashby2017",
+    "kittel2005",
+    "ashcroft1976",
+    "munro1997",
+    "fpl2021",
+    "bansal1986",
+    "bipm2026",
+    "grossman2018",
+    "flowers2019"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Independent human scientific review and formal rights clearance remain deferred.",
+      "Heuristic taxonomy functions operate on explicitly synthetic classroom attributes and do not replace empirical material characterization.",
+      "Excludes industrial alloy formulations, polymer synthesis chemistry, and hazardous processing procedures."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

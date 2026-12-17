@@ -1,0 +1,211 @@
+{
+  "concept_id": "materials-science.fundamentals.material-selection",
+  "version": "0.1.0",
+  "execution_status": "PASS_IN_VERIFICATION_SANDBOX_FINAL_EXPORT_NOT_RUN",
+  "tolerance_policy": {
+    "exact_string_and_list": "Exact equality",
+    "floating_point_closed_form": "abs_tol=1e-12, rel_tol=1e-12",
+    "rationale": "All normalized scores and multi-scenario rankings verified independently via 50-digit mpmath arithmetic."
+  },
+  "cases": [
+    {
+      "id": "MATSEL_N01",
+      "category": "normal",
+      "function": "normalize_min_max",
+      "input": {"values": [10.0, 20.0, 30.0], "direction": "maximize"},
+      "expected": [0.0, 0.5, 1.0],
+      "analytical_reference": "(x - 10)/(30 - 10) yields [0.0, 0.5, 1.0].",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "MATSEL_N02",
+      "category": "normal",
+      "function": "normalize_min_max",
+      "input": {"values": [10.0, 20.0, 30.0], "direction": "minimize"},
+      "expected": [1.0, 0.5, 0.0],
+      "analytical_reference": "(30 - x)/(30 - 10) yields [1.0, 0.5, 0.0].",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "MATSEL_N03",
+      "category": "normal",
+      "function": "normalize_ratio_to_ideal",
+      "input": {"values": [10.0, 20.0, 40.0], "direction": "minimize"},
+      "expected": [1.0, 0.5, 0.25],
+      "analytical_reference": "min/x = 10/x yields [1.0, 0.5, 0.25].",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "MATSEL_N04",
+      "category": "normal",
+      "function": "screen_candidates",
+      "input": {
+        "candidates": [
+          {"id": "A", "density": 1000.0, "stiffness": 2.5},
+          {"id": "B", "density": 2700.0, "stiffness": 70.0},
+          {"id": "C", "density": 2500.0, "stiffness": 72.0},
+          {"id": "D", "density": 650.0, "stiffness": 11.0}
+        ],
+        "constraints": {"density": [null, 2500.0], "stiffness": [10.0, null]}
+      },
+      "expected": [
+        {"id": "C", "density": 2500.0, "stiffness": 72.0},
+        {"id": "D", "density": 650.0, "stiffness": 11.0}
+      ],
+      "analytical_reference": "A fails stiffness>=10; B fails density<=2500; C and D pass both inclusive bounds.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "MATSEL_N05",
+      "category": "normal",
+      "function": "weighted_sum_scores",
+      "input": {
+        "candidates": [{"id": "A", "p1": 10.0, "p2": 4.0}, {"id": "B", "p1": 20.0, "p2": 2.0}],
+        "criteria_directions": {"p1": "maximize", "p2": "minimize"},
+        "weights": {"p1": 0.6, "p2": 0.4},
+        "normalization": "ratio_to_ideal"
+      },
+      "expected": [
+        {"id": "B", "total_score": 1.0, "normalized_criteria": {"p1": 1.0, "p2": 1.0}, "rank": 1},
+        {"id": "A", "total_score": 0.5, "normalized_criteria": {"p1": 0.5, "p2": 0.5}, "rank": 2}
+      ],
+      "analytical_reference": "B scores 1.0 on both criteria; A scores 10/20=0.5 and 2/4=0.5 -> 0.6*0.5+0.4*0.5 = 0.5.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "MATSEL_N06",
+      "category": "invariant",
+      "function": "pareto_nondominated_ids",
+      "input": {
+        "candidates": [
+          {"id": "CAND_POLY_A", "density_kg_m3": 1000.0, "thermal_conductivity_w_m_k": 0.20, "stiffness_gpa": 2.5, "recyclability_index": 0.65},
+          {"id": "CAND_METAL_B", "density_kg_m3": 2700.0, "thermal_conductivity_w_m_k": 180.0, "stiffness_gpa": 70.0, "recyclability_index": 0.90},
+          {"id": "CAND_GLASS_C", "density_kg_m3": 2500.0, "thermal_conductivity_w_m_k": 1.10, "stiffness_gpa": 72.0, "recyclability_index": 0.80},
+          {"id": "CAND_WOOD_D", "density_kg_m3": 650.0, "thermal_conductivity_w_m_k": 0.14, "stiffness_gpa": 11.0, "recyclability_index": 0.75}
+        ],
+        "criteria_directions": {
+          "density_kg_m3": "minimize",
+          "thermal_conductivity_w_m_k": "minimize",
+          "stiffness_gpa": "maximize",
+          "recyclability_index": "maximize"
+        }
+      },
+      "expected": ["CAND_GLASS_C", "CAND_METAL_B", "CAND_WOOD_D"],
+      "analytical_reference": "CAND_WOOD_D strictly dominates CAND_POLY_A across all 4 criteria; the remaining 3 form the Pareto front.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "MATSEL_N07",
+      "category": "model_assumption",
+      "function": "weight_sensitivity_analysis",
+      "input": {
+        "candidates": [
+          {"id": "CAND_POLY_A", "density_kg_m3": 1000.0, "thermal_conductivity_w_m_k": 0.20, "stiffness_gpa": 2.5, "recyclability_index": 0.65},
+          {"id": "CAND_METAL_B", "density_kg_m3": 2700.0, "thermal_conductivity_w_m_k": 180.0, "stiffness_gpa": 70.0, "recyclability_index": 0.90},
+          {"id": "CAND_GLASS_C", "density_kg_m3": 2500.0, "thermal_conductivity_w_m_k": 1.10, "stiffness_gpa": 72.0, "recyclability_index": 0.80},
+          {"id": "CAND_WOOD_D", "density_kg_m3": 650.0, "thermal_conductivity_w_m_k": 0.14, "stiffness_gpa": 11.0, "recyclability_index": 0.75}
+        ],
+        "criteria_directions": {
+          "density_kg_m3": "minimize",
+          "thermal_conductivity_w_m_k": "minimize",
+          "stiffness_gpa": "maximize",
+          "recyclability_index": "maximize"
+        },
+        "weight_scenarios": {
+          "lightweight_insulation_priority": {"density_kg_m3": 0.40, "thermal_conductivity_w_m_k": 0.40, "stiffness_gpa": 0.10, "recyclability_index": 0.10},
+          "stiffness_recyclability_priority": {"density_kg_m3": 0.05, "thermal_conductivity_w_m_k": 0.05, "stiffness_gpa": 0.50, "recyclability_index": 0.40},
+          "equal_weights": {"density_kg_m3": 0.25, "thermal_conductivity_w_m_k": 0.25, "stiffness_gpa": 0.25, "recyclability_index": 0.25}
+        },
+        "normalization": "min_max"
+      },
+      "expected": {
+        "scenarios": {
+          "lightweight_insulation_priority": {
+            "top_candidate_id": "CAND_WOOD_D",
+            "ranking": ["CAND_WOOD_D", "CAND_POLY_A", "CAND_GLASS_C", "CAND_METAL_B"],
+            "top_score": 0.8522302158273382
+          },
+          "stiffness_recyclability_priority": {
+            "top_candidate_id": "CAND_METAL_B",
+            "ranking": ["CAND_METAL_B", "CAND_GLASS_C", "CAND_WOOD_D", "CAND_POLY_A"],
+            "top_score": 0.8856115107913669
+          },
+          "equal_weights": {
+            "top_candidate_id": "CAND_GLASS_C",
+            "ranking": ["CAND_GLASS_C", "CAND_WOOD_D", "CAND_METAL_B", "CAND_POLY_A"],
+            "top_score": 0.6730558727248565
+          }
+        },
+        "top_candidate_changes_across_scenarios": true
+      },
+      "analytical_reference": "Verified independently via 50-digit mpmath: changing subjective weights shifts top candidate across all three Pareto-efficient candidates.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "MATSEL_N08",
+      "category": "normal",
+      "function": "material_performance_index_ratio",
+      "input": {"numerator_value": 16.0, "denominator_value": 2.0, "numerator_exponent": 0.5, "denominator_exponent": 1.0},
+      "expected": 2.0,
+      "analytical_reference": "16^0.5 / 2^1 = 4 / 2 = 2.0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "MATSEL_D01",
+      "category": "degenerate",
+      "function": "normalize_min_max",
+      "input": {"values": [5.0, 5.0, 5.0], "direction": "maximize"},
+      "expected": [1.0, 1.0, 1.0],
+      "analytical_reference": "All-tied criterion values avoid 0/0 division by returning uniform 1.0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "MATSEL_B01",
+      "category": "boundary",
+      "function": "weighted_sum_scores",
+      "input": {
+        "candidates": [{"id": "BETA", "x": 10.0}, {"id": "ALPHA", "x": 10.0}],
+        "criteria_directions": {"x": "maximize"},
+        "weights": {"x": 1.0},
+        "normalization": "min_max"
+      },
+      "expected": [
+        {"id": "ALPHA", "total_score": 1.0, "normalized_criteria": {"x": 1.0}, "rank": 1},
+        {"id": "BETA", "total_score": 1.0, "normalized_criteria": {"x": 1.0}, "rank": 2}
+      ],
+      "analytical_reference": "Exact score ties break deterministically in ascending alphabetical order of candidate ID.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "MATSEL_I01",
+      "category": "invalid_input",
+      "function": "weighted_sum_scores",
+      "input": {
+        "candidates": [{"id": "A", "p1": 10.0, "p2": 4.0}],
+        "criteria_directions": {"p1": "maximize", "p2": "minimize"},
+        "weights": {"p1": 0.6, "p2": 0.6},
+        "normalization": "min_max"
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Criterion weights summing to 1.2 != 1.0 must be rejected."
+    },
+    {
+      "id": "MATSEL_I02",
+      "category": "invalid_input",
+      "function": "normalize_ratio_to_ideal",
+      "input": {"values": [0.0, 10.0], "direction": "minimize"},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Zero value causes division by zero in ratio-to-ideal minimization."
+    }
+  ]
+}
