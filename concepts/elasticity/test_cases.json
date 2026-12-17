@@ -1,0 +1,130 @@
+{
+  "concept_id": "materials-science.fundamentals.elasticity",
+  "version": "0.1.0",
+  "execution_status": "PASS_IN_VERIFICATION_SANDBOX_FINAL_EXPORT_NOT_RUN",
+  "tolerance_policy": {
+    "floating_point_closed_form": "rel_tol=1e-12 with scale-appropriate abs_tol (1e-12 for dimensionless strain/ratios, 1e-6 for Pa-scale stress/moduli)",
+    "rationale": "Synthetic linear-elastic inputs yield exact closed-form rational outputs verified by hand calculation."
+  },
+  "cases": [
+    {
+      "id": "ELAST_N01",
+      "category": "normal",
+      "function": "engineering_normal_stress_pa",
+      "input": {"force_n": 2500.0, "initial_area_m2": 5.0e-5},
+      "expected": 5.0e7,
+      "analytical_reference": "sigma = F / A_0 = 2500 / 5e-5 = 5.0e7 Pa (50 MPa).",
+      "abs_tol": 1e-6,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELAST_N02",
+      "category": "normal",
+      "function": "engineering_normal_strain",
+      "input": {"delta_length_m": -2.0e-4, "initial_length_m": 0.2},
+      "expected": -0.001,
+      "analytical_reference": "Compressive shortening -2e-4 / 0.2 = -0.001 under tension-positive sign convention.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELAST_N03",
+      "category": "normal",
+      "function": "hookes_law_uniaxial_stress_pa",
+      "input": {"youngs_modulus_pa": 1.0e11, "normal_strain": 0.0015},
+      "expected": 1.5e8,
+      "analytical_reference": "sigma = E * epsilon = 1.0e11 * 0.0015 = 1.5e8 Pa within |epsilon| <= 0.01.",
+      "abs_tol": 1e-6,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELAST_N04",
+      "category": "invariant",
+      "function": "isotropic_elastic_constants_from_e_nu",
+      "input": {"youngs_modulus_pa": 1.2e11, "poissons_ratio": 0.25},
+      "expected": {"E_pa": 1.2e11, "nu": 0.25, "G_pa": 4.8e10, "K_pa": 8.0e10},
+      "analytical_reference": "G = 120/(2*1.25) = 48 GPa; K = 120/(3*(1-0.5)) = 80 GPa.",
+      "abs_tol": 1e-6,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELAST_N05",
+      "category": "normal",
+      "function": "transverse_strain_uniaxial",
+      "input": {"axial_strain": 0.002, "poissons_ratio": 0.3},
+      "expected": -0.0006,
+      "analytical_reference": "epsilon_trans = -nu * epsilon_axial = -0.3 * 0.002 = -0.0006.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELAST_N06",
+      "category": "geometric_consistency",
+      "function": "axial_structural_stiffness_n_m",
+      "input": {"youngs_modulus_pa": 1.0e11, "cross_section_area_m2": 1.0e-4, "length_m": 0.5},
+      "expected": 2.0e7,
+      "analytical_reference": "k_struct = E*A/L = 1e11 * 1e-4 / 0.5 = 2.0e7 N/m.",
+      "abs_tol": 1e-6,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELAST_N07",
+      "category": "normal",
+      "function": "elastic_strain_energy_density_j_m3",
+      "input": {"youngs_modulus_pa": 1.0e11, "normal_strain": 0.002},
+      "expected": 200000.0,
+      "analytical_reference": "u_e = 0.5 * 1e11 * (2e-3)^2 = 200000.0 J/m^3.",
+      "abs_tol": 1e-9,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELAST_N08",
+      "category": "invariant",
+      "function": "cubic_zener_anisotropy_ratio",
+      "input": {"c11_pa": 1.5e11, "c12_pa": 0.5e11, "c44_pa": 0.5e11},
+      "expected": 1.0,
+      "analytical_reference": "Isotropic cubic condition 2*C44 = C11 - C12 yields A_Z = 1.0e11 / 1.0e11 = 1.0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELAST_N09",
+      "category": "normal",
+      "function": "fit_linear_elastic_modulus_pa",
+      "input": {
+        "strains": [0.0, 0.0005, 0.001, 0.0015, 0.002],
+        "stresses_pa": [0.0, 5.0e7, 1.0e8, 1.5e8, 2.0e8]
+      },
+      "expected": {"fitted_modulus_pa": 1.0e11, "r_squared": 1.0},
+      "analytical_reference": "Exact collinear synthetic points sigma = 1e11 * epsilon recover E = 1.0e11 Pa and R^2 = 1.0.",
+      "abs_tol": 1e-6,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELAST_B01",
+      "category": "boundary",
+      "function": "maxwell_stress_relaxation_pa",
+      "input": {"initial_stress_pa": 1.0e7, "time_s": 0.0, "relaxation_time_s": 10.0},
+      "expected": 1.0e7,
+      "analytical_reference": "At t = 0, exp(0) = 1 so sigma(0) = sigma_0 = 1.0e7 Pa.",
+      "abs_tol": 1e-6,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELAST_I01",
+      "category": "invalid_input",
+      "function": "isotropic_elastic_constants_from_e_nu",
+      "input": {"youngs_modulus_pa": 1.0e11, "poissons_ratio": 0.5},
+      "expected_exception": "ValueError",
+      "analytical_reference": "nu = 0.5 causes bulk modulus K = E/(3*(1-2*nu)) to diverge."
+    },
+    {
+      "id": "ELAST_I02",
+      "category": "invalid_input",
+      "function": "hookes_law_uniaxial_stress_pa",
+      "input": {"youngs_modulus_pa": 1.0e11, "normal_strain": 0.05, "max_linear_strain": 0.01},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Strain 0.05 exceeds small-strain linear bound 0.01."
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "concept_id": "materials-science.fundamentals.electrical-properties",
+  "version": "0.1.0",
+  "execution_status": "PASS_IN_VERIFICATION_SANDBOX_FINAL_EXPORT_NOT_RUN",
+  "tolerance_policy": {
+    "floating_point_closed_form": "rel_tol=1e-12 with SI-scale-appropriate abs_tol (1e-31 for 1e-19 J band gap, 1e-22 for 1e-10 Boltzmann factor, 1e-20 for 1e-8 Ohm*m resistivity)",
+    "rationale": "All expectations are computed independently from exact CODATA 2022 constants via 50-digit mpmath arithmetic."
+  },
+  "cases": [
+    {
+      "id": "ELEC_N01",
+      "category": "invariant",
+      "function": "conductivity_from_resistivity_s_m",
+      "input": {"resistivity_ohm_m": 1.678e-8},
+      "expected": 59594755.66150179,
+      "analytical_reference": "sigma = 1 / 1.678e-8 = 5.959475566150179e7 S/m (Matula 1979 pure Cu at 293 K).",
+      "abs_tol": 1e-4,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELEC_N02",
+      "category": "invariant",
+      "function": "resistivity_from_conductivity_ohm_m",
+      "input": {"conductivity_s_m": 5.8e7},
+      "expected": 1.7241379310344828e-08,
+      "analytical_reference": "IEC 60028 100% IACS reciprocal identity: rho = 1 / 5.8e7 = 1.7241379310344828e-8 Ohm*m.",
+      "abs_tol": 1e-20,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELEC_N03",
+      "category": "geometric_consistency",
+      "function": "homogeneous_bar_resistance_ohm",
+      "input": {"resistivity_ohm_m": 2.0e-8, "length_m": 5.0, "cross_section_area_m2": 1.0e-6},
+      "expected": 0.1,
+      "analytical_reference": "R = 2e-8 * 5.0 / 1e-6 = 0.1 Ohm.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELEC_N04",
+      "category": "normal",
+      "function": "ohmic_current_density_a_m2",
+      "input": {"conductivity_s_m": 5.0e7, "electric_field_v_m": 0.02},
+      "expected": 1.0e6,
+      "analytical_reference": "J = sigma * E = 5.0e7 * 0.02 = 1.0e6 A/m^2.",
+      "abs_tol": 1e-6,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELEC_N05",
+      "category": "normal",
+      "function": "ambipolar_semiconductor_conductivity_s_m",
+      "input": {"n_m3": 1.0e16, "mu_e_m2_v_s": 0.10, "p_m3": 1.0e16, "mu_h_m2_v_s": 0.04},
+      "expected": 0.00022430472876,
+      "analytical_reference": "sigma = 1.602176634e-19 * 1e16 * (0.10 + 0.04) = 2.2430472876e-4 S/m.",
+      "abs_tol": 1e-16,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELEC_N06",
+      "category": "normal",
+      "function": "linear_metal_resistivity_ohm_m",
+      "input": {"rho_ref_ohm_m": 2.0e-8, "alpha_temp_per_k": 0.004, "temp_k": 343.15, "temp_ref_k": 293.15},
+      "expected": 2.4e-8,
+      "analytical_reference": "rho(343.15) = 2.0e-8 * (1 + 0.004 * 50) = 2.4e-8 Ohm*m.",
+      "abs_tol": 1e-20,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELEC_N07",
+      "category": "unit_conversion",
+      "function": "band_gap_ev_to_joules",
+      "input": {"band_gap_ev": 1.12},
+      "expected": 1.79443783008e-19,
+      "analytical_reference": "Exact CODATA 2022 eV-to-J conversion: 1.12 * 1.602176634e-19 = 1.79443783008e-19 J.",
+      "abs_tol": 1e-31,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELEC_N08",
+      "category": "normal",
+      "function": "intrinsic_carrier_boltzmann_factor",
+      "input": {"band_gap_ev": 1.12, "temp_k": 300.0},
+      "expected": 3.912136991019177e-10,
+      "analytical_reference": "Exact 50-digit mpmath evaluation of exp(-(1.12*1.602176634e-19)/(2*1.380649e-23*300)) = 3.912136991019177e-10.",
+      "abs_tol": 1e-22,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELEC_N09",
+      "category": "normal",
+      "function": "percent_iacs_from_conductivity",
+      "input": {"conductivity_s_m": 5.8e7},
+      "expected": 100.0,
+      "analytical_reference": "5.8e7 S/m defines exact 100.0% IACS under IEC 60028.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELEC_N10",
+      "category": "normal",
+      "function": "dielectric_polarization_c_m2",
+      "input": {"relative_permittivity": 4.0, "electric_field_v_m": 1000.0},
+      "expected": 2.65625634564e-08,
+      "analytical_reference": "P = 8.8541878188e-12 * (4.0 - 1.0) * 1000.0 = 2.65625634564e-8 C/m^2.",
+      "abs_tol": 1e-20,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ELEC_I01",
+      "category": "invalid_input",
+      "function": "conductivity_from_resistivity_s_m",
+      "input": {"resistivity_ohm_m": 0.0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Zero resistivity causes division by zero in classical Ohmic 1/rho."
+    },
+    {
+      "id": "ELEC_I02",
+      "category": "invalid_input",
+      "function": "dielectric_polarization_c_m2",
+      "input": {"relative_permittivity": 0.5, "electric_field_v_m": 100.0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Passive static dielectric relative permittivity must satisfy epsilon_r >= 1."
+    }
+  ]
+}

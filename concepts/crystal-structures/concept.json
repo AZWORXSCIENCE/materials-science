@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.2.0",
+  "id": "materials-science.fundamentals.crystal-structures",
+  "title": "Crystal Structures",
+  "domain": "materials-science",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "chemistry.fundamentals.atomic-structure",
+    "chemistry.fundamentals.chemical-bonding"
+  ],
+  "learning_objectives": [
+    "Distinguish crystalline solids with long-range periodic order from amorphous solids possessing only short-range order.",
+    "Define crystal lattice, lattice points, basis (motif), crystal structure, primitive unit cell, and conventional unit cell.",
+    "Derive hard-sphere lattice parameter relations, coordination numbers, atom counts, and atomic packing factors for SC, BCC, FCC, and ideal HCP structures.",
+    "Interpret fractional atomic coordinates, crystallographic directions [uvw], introductory Miller indices (hkl), and cubic interplanar spacing d_hkl.",
+    "Explain single crystals, polycrystalline microstructures, grain boundaries, point defects, conceptual dislocations, and conceptual Bragg diffraction.",
+    "Articulate why idealized hard-sphere models approximate metallic packing but cannot capture directional covalent bonding, ionic charge neutrality, or anharmonic vibrations."
+  ],
+  "assumptions": [
+    "Idealized geometric derivations assume infinite, defect-free, static periodic lattices at a fixed reference temperature.",
+    "Hard-sphere atomic packing calculations treat atoms as identical, non-deformable spheres in contact along nearest-neighbor directions.",
+    "Ideal HCP packing derivations assume the close-packed axial ratio c/a = sqrt(8/3) ~= 1.632993; real HCP metals deviate from this ratio.",
+    "Theoretical density rho = n*M/(V_c*N_A) assumes stoichiometric purity, zero vacancies or porosity, and standard terrestrial isotopic composition.",
+    "Conceptual Bragg diffraction assumes elastic, coherent scattering of monochromatic plane waves from infinite parallel crystal planes."
+  ],
+  "equations": [
+    {
+      "latex": "V_c = a b c \\sqrt{1 - \\cos^2\\alpha - \\cos^2\\beta - \\cos^2\\gamma + 2\\cos\\alpha\\cos\\beta\\cos\\gamma}",
+      "symbols": [
+        {
+          "symbol": "V_c",
+          "meaning": "Volume of the unit cell",
+          "unit": "m^3"
+        },
+        {
+          "symbol": "a, b, c",
+          "meaning": "Unit-cell edge lengths (lattice parameters)",
+          "unit": "m"
+        },
+        {
+          "symbol": "\\alpha, \\beta, \\gamma",
+          "meaning": "Interaxial angles between lattice basis vectors",
+          "unit": "rad"
+        }
+      ]
+    },
+    {
+      "latex": "\\mathrm{APF} = \\frac{n \\cdot \\frac{4}{3}\\pi R^3}{V_c}",
+      "symbols": [
+        {
+          "symbol": "\\mathrm{APF}",
+          "meaning": "Atomic packing factor under the hard-sphere model",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "n",
+          "meaning": "Number of atoms associated with the chosen unit cell",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "R",
+          "meaning": "Idealized hard-sphere atomic radius",
+          "unit": "m"
+        },
+        {
+          "symbol": "V_c",
+          "meaning": "Volume of the chosen unit cell",
+          "unit": "m^3"
+        }
+      ]
+    },
+    {
+      "latex": "\\rho = \\frac{n M}{V_c N_A}",
+      "symbols": [
+        {
+          "symbol": "\\rho",
+          "meaning": "Theoretical defect-free crystal mass density",
+          "unit": "kg m^-3"
+        },
+        {
+          "symbol": "n",
+          "meaning": "Number of formula units or atoms per unit cell",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "M",
+          "meaning": "Molar mass of the atomic species or formula unit",
+          "unit": "kg mol^-1"
+        },
+        {
+          "symbol": "V_c",
+          "meaning": "Volume of the unit cell",
+          "unit": "m^3"
+        },
+        {
+          "symbol": "N_A",
+          "meaning": "Avogadro constant (6.02214076e23 mol^-1, exact)",
+          "unit": "mol^-1"
+        }
+      ]
+    },
+    {
+      "latex": "d_{hkl} = \\frac{a}{\\sqrt{h^2 + k^2 + l^2}}",
+      "symbols": [
+        {
+          "symbol": "d_{hkl}",
+          "meaning": "Interplanar spacing for the (hkl) plane family in a cubic crystal",
+          "unit": "m"
+        },
+        {
+          "symbol": "a",
+          "meaning": "Cubic conventional lattice parameter",
+          "unit": "m"
+        },
+        {
+          "symbol": "h, k, l",
+          "meaning": "Integer Miller indices (not all zero)",
+          "unit": "1 (dimensionless)"
+        }
+      ]
+    },
+    {
+      "latex": "n_\\mathrm{ord} \\lambda = 2 d_{hkl} \\sin\\theta",
+      "symbols": [
+        {
+          "symbol": "n_\\mathrm{ord}",
+          "meaning": "Positive integer diffraction order",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "\\lambda",
+          "meaning": "Incident monochromatic radiation wavelength",
+          "unit": "m"
+        },
+        {
+          "symbol": "d_{hkl}",
+          "meaning": "Interplanar spacing of reflecting lattice planes",
+          "unit": "m"
+        },
+        {
+          "symbol": "\\theta",
+          "meaning": "Bragg glancing angle between incident beam and lattice plane",
+          "unit": "rad"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "callister2018",
+    "kittel2005",
+    "ashcroft1976",
+    "aroyo2016",
+    "iucr_dictionary",
+    "bipm2026",
+    "mohr2025",
+    "prohaska2022",
+    "black2020",
+    "grossman2018",
+    "doitpoms_crystallography",
+    "flowers2019"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Independent human scientific review and formal rights clearance remain deferred.",
+      "Idealized hard-sphere and perfect-crystal models omit electronic bonding directionality, real defect densities, thermal vibrations, and surface relaxation.",
+      "Educational reference only; excludes laboratory diffractometer operation, radiation safety, and synthesis protocols."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

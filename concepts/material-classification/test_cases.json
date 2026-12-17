@@ -1,0 +1,161 @@
+{
+  "concept_id": "materials-science.fundamentals.material-classification",
+  "version": "0.1.0",
+  "execution_status": "PASS_IN_VERIFICATION_SANDBOX_FINAL_EXPORT_NOT_RUN",
+  "tolerance_policy": {
+    "exact_boolean_and_string": "Exact equality (abs_tol=0.0, rel_tol=0.0)",
+    "floating_point_closed_form": "rel_tol=1e-12 with scale-appropriate abs_tol (1e-12 for densities/ratios, 1e-6 for 1e7 m^2/s^2 specific stiffness)",
+    "rationale": "All algebraic expectations are exact rational numbers verified by hand arithmetic."
+  },
+  "cases": [
+    {
+      "id": "MATCLS_N01",
+      "category": "normal",
+      "function": "bulk_density_kg_m3",
+      "input": {"mass_kg": 2.7, "volume_m3": 0.001},
+      "expected": 2700.0,
+      "analytical_reference": "rho = m/V = 2.7 / 0.001 = 2700.0 kg/m^3.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "MATCLS_N02",
+      "category": "unit_conversion",
+      "function": "specific_stiffness_m2_s2",
+      "input": {"youngs_modulus_pa": 7.0e10, "density_kg_m3": 2700.0},
+      "expected": 25925925.925925925,
+      "analytical_reference": "E/rho = 7e10 / 2700 = 7e8 / 27 = 25925925.925925925... m^2/s^2.",
+      "abs_tol": 1e-6,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "MATCLS_N03",
+      "category": "normal",
+      "function": "rule_of_mixtures_density_kg_m3",
+      "input": {"densities_kg_m3": [1200.0, 2500.0], "volume_fractions": [0.6, 0.4]},
+      "expected": 1720.0,
+      "analytical_reference": "0.6*1200 + 0.4*2500 = 720 + 1000 = 1720.0 kg/m^3.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "MATCLS_N04",
+      "category": "model_assumption",
+      "function": "relative_porosity_density_kg_m3",
+      "input": {"theoretical_density_kg_m3": 3984.0, "porosity_fraction": 0.05},
+      "expected": 3784.8,
+      "analytical_reference": "3984.0 * (1 - 0.05) = 3784.8 kg/m^3.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "MATCLS_N05",
+      "category": "normal",
+      "function": "classify_synthetic_material",
+      "input": {
+        "electrical_conductivity_s_m": 1.0e-13,
+        "dominant_bonding": "mixed_ionic_covalent",
+        "crystallinity": "amorphous",
+        "is_multiphase_composite": false,
+        "is_biological_origin": false
+      },
+      "expected": {
+        "primary_class": "glass",
+        "secondary_tags": ["amorphous_ceramic_overlap", "amorphous_solid"],
+        "electrical_regime_hint": "insulator",
+        "educational_caveat": "Heuristic educational taxonomy only; real materials exhibit overlapping classes and microstructure-driven variability."
+      },
+      "analytical_reference": "Amorphous mixed ionic-covalent solid classifies as glass with explicit amorphous ceramic overlap.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "MATCLS_N06",
+      "category": "normal",
+      "function": "classify_synthetic_material",
+      "input": {
+        "electrical_conductivity_s_m": 1.0e-11,
+        "dominant_bonding": "covalent_secondary_intermolecular",
+        "crystallinity": "hierarchical_cellular",
+        "is_multiphase_composite": true,
+        "is_biological_origin": true
+      },
+      "expected": {
+        "primary_class": "natural_composite",
+        "secondary_tags": ["anisotropic_cellular_structure", "composite", "natural_material"],
+        "electrical_regime_hint": "insulator",
+        "educational_caveat": "Heuristic educational taxonomy only; real materials exhibit overlapping classes and microstructure-driven variability."
+      },
+      "analytical_reference": "Wood-like synthetic material is both biological in origin and a multiphase cellular composite.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "MATCLS_N07",
+      "category": "normal",
+      "function": "classify_synthetic_material",
+      "input": {
+        "electrical_conductivity_s_m": 1.0e-2,
+        "dominant_bonding": "covalent",
+        "crystallinity": "crystalline",
+        "is_multiphase_composite": false,
+        "is_biological_origin": false
+      },
+      "expected": {
+        "primary_class": "semiconductor",
+        "secondary_tags": ["crystalline_solid"],
+        "electrical_regime_hint": "semiconductor_range",
+        "educational_caveat": "Heuristic educational taxonomy only; real materials exhibit overlapping classes and microstructure-driven variability."
+      },
+      "analytical_reference": "Crystalline covalent solid with intermediate conductivity 1e-2 S/m maps to semiconductor.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "MATCLS_N08",
+      "category": "invariant",
+      "function": "intervals_overlap",
+      "input": {"interval_a": [1700.0, 19300.0], "interval_b": [2200.0, 6000.0]},
+      "expected": true,
+      "analytical_reference": "Closed intervals [1700, 19300] and [2200, 6000] overlap on [2200, 6000].",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "MATCLS_B01",
+      "category": "boundary",
+      "function": "relative_porosity_density_kg_m3",
+      "input": {"theoretical_density_kg_m3": 2500.0, "porosity_fraction": 0.0},
+      "expected": 2500.0,
+      "analytical_reference": "Zero porosity recovers exact theoretical density 2500.0 kg/m^3.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "MATCLS_D01",
+      "category": "degenerate",
+      "function": "span_order_of_magnitude_ratio",
+      "input": {"low_value": 500.0, "high_value": 500.0},
+      "expected": 1.0,
+      "analytical_reference": "Degenerate single-point span has ratio 500 / 500 = 1.0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "MATCLS_I01",
+      "category": "invalid_input",
+      "function": "rule_of_mixtures_density_kg_m3",
+      "input": {"densities_kg_m3": [1200.0, 2500.0], "volume_fractions": [0.5, 0.3]},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Volume fractions summing to 0.8 != 1.0 violate void-free volume conservation."
+    },
+    {
+      "id": "MATCLS_I02",
+      "category": "invalid_input",
+      "function": "relative_porosity_density_kg_m3",
+      "input": {"theoretical_density_kg_m3": 2500.0, "porosity_fraction": 1.0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Porosity fraction 1.0 corresponds to pure empty space with no solid phase."
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.2.0",
+  "id": "materials-science.fundamentals.elasticity",
+  "title": "Elasticity",
+  "domain": "materials-science",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "materials-science.fundamentals.material-classification",
+    "physics.mechanics.newtons-second-law"
+  ],
+  "learning_objectives": [
+    "Define reversible elastic deformation, engineering normal and shear stress, and dimensionless normal and shear strain with clear sign conventions.",
+    "Apply and derive uniaxial Hooke's law, Poisson's ratio, isotropic modulus relations (E, G, K, nu), and reversible elastic strain energy density.",
+    "Distinguish intrinsic material stiffness (Young's modulus E) from geometry-dependent structural stiffness (k = E*A/L).",
+    "Differentiate elasticity, stiffness, hardness, strength, toughness, and elastic versus plastic deformation.",
+    "Compare linear isotropic models against nonlinear elasticity, crystal and natural-material anisotropy (cubic Zener ratio and wood orthotropy), temperature dependence, and introductory Maxwell viscoelasticity."
+  ],
+  "assumptions": [
+    "Uniaxial Hooke's law assumes homogeneous, isotropic, isothermal, rate-independent, linear elastic behavior under infinitesimal strains (typically |epsilon| << 1).",
+    "Engineering stress and strain are referenced to initial undeformed area A_0 and length L_0.",
+    "Isotropic modulus interrelations require thermodynamic stability bounds E > 0 and -1 < nu < 0.5.",
+    "The introductory Maxwell relaxation model assumes constant step strain and a single linear viscous-elastic relaxation time constant tau.",
+    "Hypothetical stress-strain points in educational exercises are synthetic and do not certify load ratings or structural safety."
+  ],
+  "equations": [
+    {
+      "latex": "\\sigma = \\frac{F}{A_0}, \\quad \\varepsilon = \\frac{\\Delta L}{L_0}",
+      "symbols": [
+        {
+          "symbol": "\\sigma",
+          "meaning": "Engineering normal stress (positive in tension, negative in compression)",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "F",
+          "meaning": "Applied axial force",
+          "unit": "N"
+        },
+        {
+          "symbol": "A_0",
+          "meaning": "Initial undeformed cross-sectional area",
+          "unit": "m^2"
+        },
+        {
+          "symbol": "\\varepsilon",
+          "meaning": "Engineering normal strain",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "\\Delta L",
+          "meaning": "Change in specimen length (L - L_0)",
+          "unit": "m"
+        },
+        {
+          "symbol": "L_0",
+          "meaning": "Initial undeformed gauge length",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "latex": "\\sigma = E \\varepsilon, \\quad \\tau = G \\gamma",
+      "symbols": [
+        {
+          "symbol": "\\sigma",
+          "meaning": "Uniaxial normal stress",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "E",
+          "meaning": "Young's modulus (modulus of elasticity)",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "\\varepsilon",
+          "meaning": "Uniaxial normal strain",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "\\tau",
+          "meaning": "Engineering shear stress",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "G",
+          "meaning": "Shear modulus (modulus of rigidity)",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "\\gamma",
+          "meaning": "Engineering shear strain",
+          "unit": "1 (dimensionless)"
+        }
+      ]
+    },
+    {
+      "latex": "\\nu = -\\frac{\\varepsilon_{\\mathrm{trans}}}{\\varepsilon_{\\mathrm{axial}}}, \\quad G = \\frac{E}{2(1+\\nu)}, \\quad K = \\frac{E}{3(1-2\\nu)}",
+      "symbols": [
+        {
+          "symbol": "\\nu",
+          "meaning": "Poisson's ratio for an isotropic linear elastic solid (-1 < nu < 0.5)",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "\\varepsilon_{\\mathrm{trans}}",
+          "meaning": "Lateral (transverse) normal strain",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "\\varepsilon_{\\mathrm{axial}}",
+          "meaning": "Axial normal strain",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "K",
+          "meaning": "Bulk modulus (resistance to hydrostatic volume change)",
+          "unit": "Pa"
+        }
+      ]
+    },
+    {
+      "latex": "k_{\\mathrm{struct}} = \\frac{E A_0}{L_0}, \\quad u_e = \\frac{1}{2} \\sigma \\varepsilon = \\frac{1}{2} E \\varepsilon^2",
+      "symbols": [
+        {
+          "symbol": "k_{\\mathrm{struct}}",
+          "meaning": "Geometry-dependent axial structural stiffness of a uniform bar",
+          "unit": "N m^-1"
+        },
+        {
+          "symbol": "u_e",
+          "meaning": "Reversible elastic strain energy density",
+          "unit": "J m^-3"
+        }
+      ]
+    },
+    {
+      "latex": "A_Z = \\frac{2 C_{44}}{C_{11} - C_{12}}, \\quad \\sigma(t) = \\sigma_0 \\exp\\!\\left(-\\frac{t}{\\tau_{\\mathrm{rel}}}\\right)",
+      "symbols": [
+        {
+          "symbol": "A_Z",
+          "meaning": "Cubic Zener elastic anisotropy ratio (A_Z = 1 for isotropy)",
+          "unit": "1 (dimensionless)"
+        },
+        {
+          "symbol": "C_{11}, C_{12}, C_{44}",
+          "meaning": "Independent second-order cubic elastic stiffness constants",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "\\sigma(t)",
+          "meaning": "Relaxing stress at time t under constant strain in a Maxwell viscoelastic solid",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "\\sigma_0",
+          "meaning": "Initial instantaneous elastic stress at t = 0",
+          "unit": "Pa"
+        },
+        {
+          "symbol": "t",
+          "meaning": "Elapsed time",
+          "unit": "s"
+        },
+        {
+          "symbol": "\\tau_{\\mathrm{rel}}",
+          "meaning": "Maxwell viscoelastic relaxation time constant",
+          "unit": "s"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "callister2018",
+    "ashby2017",
+    "kittel2005",
+    "ledbetter1974",
+    "ledbetter1973",
+    "munro1997",
+    "fpl2021",
+    "bansal1986",
+    "bipm2026",
+    "jcgm2008"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Independent human scientific review and formal rights clearance remain deferred.",
+      "Idealized linear elastic models cannot predict yield strength, fracture toughness, fatigue life, creep rupture, or component load ratings.",
+      "Strictly educational; excluded from structural sizing, reinforcement design, or safety-critical failure engineering."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "mission": "08",
+  "repository": "materials-science",
+  "provenance": {
+    "input": "Founder-supplied Gemini research handoff; ChatGPT engineering integration only",
+    "archive": "AZWORXSCIENCE-MaterialsScience-Mission08.zip",
+    "archive_sha256": "6c806c215e9f87c65f4d0d8dc23a3f9cb34b56227cd96632aecd7293a96f5d85",
+    "source_rights_review": "pending",
+    "scientific_human_review": "pending"
+  },
+  "validation_level": "L0",
+  "license": "NOASSERTION",
+  "core_revision": "538f9dc36969837593076d0c4921b22f181a10e8",
+  "schema_version": "1.2.0",
+  "inventory": {
+    "crystal-structures": {
+      "id": "materials-science.fundamentals.crystal-structures",
+      "prerequisites": [
+        "chemistry.fundamentals.atomic-structure",
+        "chemistry.fundamentals.chemical-bonding"
+      ]
+    },
+    "material-classification": {
+      "id": "materials-science.fundamentals.material-classification",
+      "prerequisites": [
+        "materials-science.fundamentals.crystal-structures",
+        "chemistry.fundamentals.chemical-bonding"
+      ]
+    },
+    "elasticity": {
+      "id": "materials-science.fundamentals.elasticity",
+      "prerequisites": [
+        "materials-science.fundamentals.material-classification",
+        "physics.mechanics.newtons-second-law"
+      ]
+    },
+    "thermal-properties": {
+      "id": "materials-science.fundamentals.thermal-properties",
+      "prerequisites": [
+        "materials-science.fundamentals.material-classification",
+        "physics.mechanics.energy-conservation"
+      ]
+    },
+    "electrical-properties": {
+      "id": "materials-science.fundamentals.electrical-properties",
+      "prerequisites": [
+        "materials-science.fundamentals.material-classification",
+        "chemistry.fundamentals.atomic-structure"
+      ]
+    },
+    "material-selection": {
+      "id": "materials-science.fundamentals.material-selection",
+      "prerequisites": [
+        "materials-science.fundamentals.elasticity",
+        "materials-science.fundamentals.thermal-properties",
+        "materials-science.fundamentals.electrical-properties"
+      ]
+    }
+  },
+  "handoff_sha256": {
+    "CONCEPT_DEPENDENCIES.json": "f72e60f956e3d6a1add15dbaa9f5106972b6360734f1ea8d4758c4760ef8bfe9",
+    "MANIFEST.json": "f1d68d6d65b1c4c708e6ee5239911a1719208f550020aaf83f216bee73110256",
+    "REFERENCES.bib": "20b0c22bf67992a29ec1cc6f2090fbc206bdeffa518f697c2f0108bd7e9261e4",
+    "RESEARCH_SUMMARY.md": "ee1292b00153c7ee3df985d21982a9289e6ebcd8ec43dc940daa58d0f799e561",
+    "SOURCE_REGISTRY.json": "af9bf895c289d468fafe0b4ca8bf234e325570b64bec4038e5ec50dc1c5c8734",
+    "concepts/crystal-structures/concept.json": "c375f4bc0eecb45177fbd2970bdcc56161abd08810e2be0c6597b17c72b6ce4e",
+    "concepts/crystal-structures/derivation.md": "513e5cb159b967700ec846d96c49a8191fc269d7203393319345734376e7628f",
+    "concepts/crystal-structures/evidence.md": "f21c2d7de35678d8be7c3d89f93c04b31acf3b56ea26573a3861a2cd97ba06ad",
+    "concepts/crystal-structures/examples.py": "bf05fd2fc54cdbc224d56a1136036cbd6160b87e8d8a4460b075bab9e5ff9d6f",
+    "concepts/crystal-structures/learn.id.md": "2faace66edafa8d15b5dff36116f1d0d0a3492fd6ebe9f1f9c5db34ed7159169",
+    "concepts/crystal-structures/references.bib": "e3d02a0a9dadd9ade34345ffbc1167462391b87d491de17542c1e18cc6acbfed",
+    "concepts/crystal-structures/test_cases.json": "072ad2e0d624f2002daa056760315029a3a336072000f6b127d540c59837ec06",
+    "concepts/crystal-structures/theory.md": "0cf8ed9d153173575d7db4df73f5dd33acdc6e1623491570b243408ba033211d",
+    "concepts/elasticity/concept.json": "f71d1c5836caa9b6a91a2c22c28a355cba8e80f9530f5031f194e5eef9e34ab2",
+    "concepts/elasticity/derivation.md": "f9998fd8bdc5362ed50242f0c36f19cf1fea59175517217820605a648757b637",
+    "concepts/elasticity/evidence.md": "3831d248301f41bb14ec247d1eed3b199829c5eecee1c786e754d1a4aa44510d",
+    "concepts/elasticity/examples.py": "9539fab582bb9791b5953ce70ffb7ba4e78575fbe2e51ee66d92536f27f13426",
+    "concepts/elasticity/learn.id.md": "aae69f36e3fe2a9f550c0b8afdc495c3348be44f4cd905c8845a677ec647a091",
+    "concepts/elasticity/references.bib": "03b285143aa665d81a5dedc49ac12af31680de125e441a9deee38ae2a91ffd39",
+    "concepts/elasticity/test_cases.json": "8c2150bec1b8d87c078ecca302566a6636d6f525a14de32914b59aa4c5ccb5c7",
+    "concepts/elasticity/theory.md": "96294de9d37b0b8f5c5f1c1bb211edeed3ef14ce6f78aef1f39ddea07a57d97d",
+    "concepts/electrical-properties/concept.json": "a6e0cfda9fef576df9e81386318a3109cd4ea7e7ad00756694d8968b815374cb",
+    "concepts/electrical-properties/derivation.md": "4a263cc7ef24dac46f30690c6eb8076e8f32c466ea4b8107d6253e7e3e9f65e6",
+    "concepts/electrical-properties/evidence.md": "a70bb808ea9232f2cb5874f4fa3f598deb5f25fdcd1dca17eafb6116c81396ce",
+    "concepts/electrical-properties/examples.py": "f4d25092069adda55ee1613f5771f67b0bda08e31ff818e58481ec12cf9ab841",
+    "concepts/electrical-properties/learn.id.md": "52e42884b050ec5d787624b2ceabb6dc3582509d2ee64635aac009a1959f439e",
+    "concepts/electrical-properties/references.bib": "53ec51e90f46401c9859d1c0d8bdf511e5aff549e5053fbbf8b945aa903b444f",
+    "concepts/electrical-properties/test_cases.json": "b0922971d67e8b40f748eaeb5c83907ef4d1f3a268000cf8b5cde2d6033eb71a",
+    "concepts/electrical-properties/theory.md": "5580bc81af4bbb3da88987c76f922fe7d1e691c14c0b7092eb51d2f86d87732f",
+    "concepts/material-classification/concept.json": "8323fa1756de265cd3627a89177cf837dcda81a1f54fe97e6edb736740048730",
+    "concepts/material-classification/derivation.md": "204f9f8711b1b995ecc6ed2ba7211fe662e2c25edac1fb7cb6b3f4351ed9dfe1",
+    "concepts/material-classification/evidence.md": "dcc21439c80143faf432aad540072fa2ed9372b67252c2b07d6a3ba83b0c07f7",
+    "concepts/material-classification/examples.py": "529b7f3e57012505b712677196a3247def4690b967303980369254d57988af26",
+    "concepts/material-classification/learn.id.md": "0ebfb6a10a6e7dc97018ea539c2cb452d7c1f7159e5372b71c3a6c21903e8470",
+    "concepts/material-classification/references.bib": "69689df846a1b1a05e643eaca637effdf1f36c8774794602a8ba6dc6397de40b",
+    "concepts/material-classification/test_cases.json": "8f9a2ba041d874f45559cfa7580c69388cc3200c8b249ea443dc2efa9f55aa1b",
+    "concepts/material-classification/theory.md": "84d70f9ff4ad78fb95e43c9fdd1997c572c55f638bd3607e00de97f647e78ffd",
+    "concepts/material-selection/concept.json": "f7a6e621a6331c8085af3e324037c5f5132a6158d1625e8bb195db4f6f2df302",
+    "concepts/material-selection/derivation.md": "1db0bcb7e094648193d7dc5336bed4c34c4e84e2645898cf01d600d7ba51e53d",
+    "concepts/material-selection/evidence.md": "c817831623afd8849864efc60c6d4800c2e2d2bb87fbefb0df8d82f4a7fb6e99",
+    "concepts/material-selection/examples.py": "fb4e7c2470be092441d9640019ad7a20191c1df0cc9c71c4cc688b74dbe3e3b8",
+    "concepts/material-selection/learn.id.md": "04025dc6537cb4191f1af6c0ddbbf56f85e81326b7cee540412669c4d29fb9a2",
+    "concepts/material-selection/references.bib": "a494655d4ecbf4c59bb0ed9f4b962b59d562fd6d614be4fa0d3ea118a27b50d4",
+    "concepts/material-selection/test_cases.json": "6380be83ee883db98f9cf0d08d398ab091584a0a31a55b74c2d53db6b24f6626",
+    "concepts/material-selection/theory.md": "fb2ecf98bb2edb381ea7350cac655de406874ce7b28d5d23a0d1d8af1ac10197",
+    "concepts/thermal-properties/concept.json": "8ee0870f12e0579b958338e68dfdfc0b29bcde2c5448620db75fa16630a80c9c",
+    "concepts/thermal-properties/derivation.md": "cdbea6fa67b81f70c9634de34c0698e5580e6f0255ad25ae5e496da063be4bf5",
+    "concepts/thermal-properties/evidence.md": "dbbaffd6e59ad5004f006021f726d3dff4169e79dfb1d8475afdb569fb54d3b2",
+    "concepts/thermal-properties/examples.py": "bbb2c057c7cf3952e6703ec2eb3b809f6804c451af82d121830b00427ee70667",
+    "concepts/thermal-properties/learn.id.md": "04f62e5a9daef6915281fe0dd18b13f3c091294dcb38f1ecbce6b0bd1565765a",
+    "concepts/thermal-properties/references.bib": "a2e3c12619e0147a35a0e64c4d0ffcd506ad1152cc1d3edf3e1686d4ac03841f",
+    "concepts/thermal-properties/test_cases.json": "0cb23eed68a1b715718009f724de0c2e3d17f1157ea6716014bba1ce1c5aabc0",
+    "concepts/thermal-properties/theory.md": "2a3059cb8d6267f9b0953ae6a45c1c54327f763c8e4d3c6afccf8191ae1b681b"
+  },
+  "expected_test_cases": 72,
+  "local_environment": {
+    "python": "3.12.16"
+  },
+  "verified_scope": "ZIP integrity, UTF-8, strict JSON, official Core validator, manifest case execution, bibliography key parity, canonical ID and prerequisite matches. Not validation of external publications or scientific truth. Original Gemini handoff files preserved. CI separately records actual rerun outcomes."
+}
